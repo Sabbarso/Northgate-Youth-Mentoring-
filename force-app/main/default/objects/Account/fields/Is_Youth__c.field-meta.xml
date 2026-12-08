@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Youth__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Indicates that the person is a youth participant.</description>
+    <label>Is Youth</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,1 @@
+SELECT Name, Recipient.Name, Mentor_Match__r.Name, Mentor_Match__r.Account__r.Name, BenefitAssignment.Benefit.Name, BenefitSession.Name, ActualCompletionDate, DisbursementStatus, Description FROM BenefitDisbursement WHERE Description LIKE '[DEMO]%' ORDER BY Description

@@ -1,0 +1,1 @@
+SELECT ProgramEnrollment.Source_Enrollment_ID__c enrollment, COUNT(Id) total, MAX(ActualCompletionDate) lastDate FROM BenefitDisbursement WHERE BenefitAssignment.Benefit.Name = 'Homework Support' AND DisbursementStatus = 'Completed' AND ActualCompletionDate >= 2026-09-12T00:00:00Z AND ActualCompletionDate < 2026-12-20T00:00:00Z GROUP BY ProgramEnrollment.Source_Enrollment_ID__c

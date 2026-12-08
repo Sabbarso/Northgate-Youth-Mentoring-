@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>YouthSummaryController</members>
+        <members>YouthSummaryControllerTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>School_Term.Fall_2026</members>
+        <members>School_Term.Spring_2027</members>
+        <name>CustomMetadata</name>
+    </types>
+    <types>
+        <members>School_Term__mdt</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Account_Record_Page2</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>youthSummary</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <version>68.0</version>
+</Package>

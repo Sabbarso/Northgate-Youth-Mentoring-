@@ -1,0 +1,136 @@
+<template>
+    <lightning-card title="Youth Summary" icon-name="standard:person_account">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Refresh"
+            title="Refresh"
+            onclick={handleRefresh}
+        ></lightning-button-icon>
+
+        <div class="content slds-p-horizontal_medium">
+            <!-- Chargement -->
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+
+            <!-- Erreur -->
+            <template lwc:if={errorMessage}>
+                <p class="slds-text-color_error" role="alert">{errorMessage}</p>
+            </template>
+
+            <!-- Données -->
+            <template lwc:if={summary}>
+                <template lwc:if={summary.isInactive}>
+                    <div class="alert slds-m-bottom_medium" role="status">
+                        <lightning-icon
+                            icon-name="utility:warning"
+                            variant="warning"
+                            size="small"
+                            alternative-text="Warning"
+                        ></lightning-icon>
+                        <span class="slds-m-left_small">{inactivityMessage}</span>
+                    </div>
+                </template>
+
+                <div class="sections">
+                    <!-- 1. Household & Guardians -->
+                    <section class="slds-box slds-box_small">
+                        <h3 class="slds-text-heading_small slds-m-bottom_small">Household &amp; Guardians</h3>
+                        <template lwc:if={householdNames}>
+                            <p class="slds-m-bottom_small">{householdNames}</p>
+                        </template>
+                        <template lwc:else>
+                            <p class="slds-text-color_weak slds-m-bottom_small">No household recorded</p>
+                        </template>
+                        <template lwc:if={hasGuardians}>
+                            <template for:each={summary.guardians} for:item="guardian">
+                                <div key={guardian.id} class="slds-m-bottom_x-small">
+                                    <p><strong>{guardian.name}</strong></p>
+                                    <template lwc:if={guardian.phone}>
+                                        <p>
+                                            <lightning-formatted-phone value={guardian.phone}></lightning-formatted-phone>
+                                        </p>
+                                    </template>
+                                    <template lwc:if={guardian.email}>
+                                        <p class="slds-truncate">
+                                            <lightning-formatted-email value={guardian.email}></lightning-formatted-email>
+                                        </p>
+                                    </template>
+                                </div>
+                            </template>
+                        </template>
+                        <template lwc:else>
+                            <p class="slds-text-color_weak">No guardian recorded</p>
+                        </template>
+                    </section>
+
+                    <!-- 2. Program Enrollments -->
+                    <section class="slds-box slds-box_small">
+                        <h3 class="slds-text-heading_small slds-m-bottom_small">Program Enrollments</h3>
+                        <template lwc:if={hasEnrollments}>
+                            <template for:each={enrollments} for:item="enrollment">
+                                <div key={enrollment.id} class="slds-m-bottom_small">
+                                    <p><strong>{enrollment.programName}</strong></p>
+                                    <lightning-badge label={enrollment.status}></lightning-badge>
+                                    <template lwc:if={enrollment.startDate}>
+                                        <p class="slds-text-color_weak">
+                                            {enrollment.dateLabel} {enrollment.startDateText}
+                                        </p>
+                                    </template>
+                                </div>
+                            </template>
+                        </template>
+                        <template lwc:else>
+                            <p class="slds-text-color_weak">No program enrollment</p>
+                        </template>
+                    </section>
+
+                    <!-- 3. Mentoring -->
+                    <section class="slds-box slds-box_small">
+                        <h3 class="slds-text-heading_small slds-m-bottom_small">Mentoring</h3>
+                        <p class="slds-text-color_weak">Current mentor</p>
+                        <template lwc:if={summary.mentorName}>
+                            <p class="slds-m-bottom_small"><strong>{summary.mentorName}</strong></p>
+                        </template>
+                        <template lwc:else>
+                            <p class="slds-m-bottom_small">No current mentor</p>
+                        </template>
+                        <p class="slds-text-color_weak">Last meeting</p>
+                        <template lwc:if={hasMeetings}>
+                            <p class="slds-m-bottom_small"><strong>{lastMeetingText}</strong></p>
+                            <p class="slds-text-color_weak">Recent meetings</p>
+                            <ul>
+                                <template for:each={meetings} for:item="meeting">
+                                    <li key={meeting.id}>{meeting.dateText} with {meeting.mentorName}</li>
+                                </template>
+                            </ul>
+                        </template>
+                        <template lwc:else>
+                            <p>No meeting recorded</p>
+                        </template>
+                    </section>
+
+                    <!-- 4. Saturday Study Hall -->
+                    <section class="slds-box slds-box_small">
+                        <h3 class="slds-text-heading_small slds-m-bottom_small">Saturday Study Hall</h3>
+                        <p class="slds-text-color_weak">Last attended</p>
+                        <template lwc:if={summary.lastAttendanceDate}>
+                            <p class="slds-m-bottom_small"><strong>{lastAttendanceText}</strong></p>
+                        </template>
+                        <template lwc:else>
+                            <p class="slds-m-bottom_small">No attendance recorded</p>
+                        </template>
+                        <template lwc:if={summary.termName}>
+                            <p class="slds-text-color_weak">Sessions attended, {summary.termName}</p>
+                            <p class="slds-text-heading_large">{summary.termAttendanceCount}</p>
+                        </template>
+                        <template lwc:else>
+                            <p class="slds-text-color_weak">No school term in progress</p>
+                        </template>
+                    </section>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
