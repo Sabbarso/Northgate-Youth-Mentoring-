@@ -1,58 +1,85 @@
-# Salesforce DX Project
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+# Northgate Youth Mentoring
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+## Project Overview
 
-## Prerequisites
+This project was developed as part of a Salesforce consulting exercise for Atlas.
 
-Before you start, make sure you have:
+The goal is to help Northgate manage youth information, family relationships, program enrollments, mentoring assignments and attendance using Salesforce Nonprofit Cloud.
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+## Solution
+
+The solution combines standard Salesforce features with custom development:
+
+- **Program Management:** configuration of One-to-One Mentoring and Saturday Study Hall.
+- **Data Migration:** import of participants, enrollments and mentoring assignments using Data Loader.
+- **Mentor Match:** a custom object to manage relationships between mentors and youth.
+- **Salesforce Flow:** validation of mentor eligibility, background checks, duplicate assignments and the maximum of two active matches per mentor.
+- **Apex Scripts:** automated creation of demonstration meetings and attendance records.
+- **Youth Summary LWC:** a read-only component displaying family information, program enrollments, current mentor, recent meetings and Study Hall attendance.
+- **Security:** restricted access to sensitive participant information.
+
+## Implementation Approach
+
+I started with manual configuration to understand Salesforce Nonprofit Cloud and its standard data model. I then moved to development and automation using Salesforce CLI and Visual Studio Code.
+
+Claude Code was used as an AI development assistant.
+
+## Technologies
+
+Salesforce Nonprofit Cloud, Data Loader, SOQL, Apex, Salesforce Flow, Lightning Web Components, Custom Metadata and Salesforce CLI.
 
 ## Project Structure
 
-Your DX project follows this structure:
+| Directory | Content |
+|---|---|
+| `force-app/` | Salesforce metadata, Apex, LWC and Flow |
+| `scripts/` | Automation scripts and SOQL queries |
+| `manifest/` | Deployment configuration |
+| `docs/` | Technical documentation |
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+## Deployment
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+The project requires a Salesforce organization with Nonprofit Cloud enabled and the necessary program configuration and source data.
 
-## Get Started
+Connect to the organization:
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+```bash
+sf org login web --alias Northgate --set-default
+```
 
-## Common Salesforce CLI Commands
+Deploy the Youth Summary after verifying its dependencies:
 
-Here are common CLI commands that you'll use the most:
+```bash
+sf project deploy start --manifest manifest/youth-summary.xml --target-org Northgate
+```
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+## Testing
 
-## Use Agentforce Vibes to Build Lightning Apps
+The documented test results include:
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
+- 8 successful Apex controller tests with 100% controller coverage.
+- 7 successful Flow tests.
+- 3 successful security tests.
 
-## Additional Resources
+The demonstration scripts were also tested for repeatability without creating duplicate records.
 
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
+## Assumptions and Limitations
 
+- Yassine and Yasin Amrani are potential duplicates and remain separate until client confirmation.
+- The two Sara Cohen records represent different individuals.
+- Historical data inconsistencies were preserved and documented.
+- School term dates are configurable working assumptions.
+- Mentoring and attendance demonstration records are synthetic.
+- Mentor capacity validation requires further improvement for simultaneous bulk operations.
+- Security validation with a dedicated volunteer account remains pending.
+
+## Future Improvements
+
+Confirm outstanding business questions, complete volunteer access validation, strengthen mentoring rules and implement funder reporting.
+
+## Author
+
+Soukaina Sabbar  
+Salesforce Consulting Exercise — Atlas
+````
